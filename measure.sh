@@ -34,6 +34,9 @@ commit=$(git rev-parse --short HEAD 2>/dev/null) || {
     echo "Cannot record the required commit: run this from a committed Git repository."
     exit 1
 }
+if ! git diff HEAD --quiet -- tlscheck.c test_tlscheck.py; then
+    commit="${commit}-dirty"
+fi
 printf 'commit    %s\n' "$commit"
 printf 'openssl   '
 openssl version 2>&1

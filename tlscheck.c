@@ -55,21 +55,43 @@ static int parse_target(const char *text, Target *target)
     size_t host_len;
 
     if (text[0] == '[') {
+        struct in6_addr address;
         host_start = text + 1;
         host_end = strchr(host_start, ']');
         if (host_end == NULL || host_end == host_start)
             return -1;
-        if (host_end[1] != '\0') {
-            if (host_end[1] != ':')
+        if (host_end[1] != '\0' && host_end[1] != ':')
+            return -1;
+        if (host_end[1] == ':' && host_end[2] == '\0')
+            return -1;
+        {
+            size_t bracketed_host_len = (size_t)(host_end - host_start);
+            char *bracketed_host = malloc(bracketed_host_len + 1);
+            int valid_ipv6;
+            if (bracketed_host == NULL)
                 return -1;
+            memcpy(bracketed_host, host_start, bracketed_host_len);
+            bracketed_host[bracketed_host_len] = '\0';
+            valid_ipv6 = inet_pton(AF_INET6, bracketed_host, &address);
+            free(bracketed_host);
+            if (valid_ipv6 != 1)
+                return -1;
+        }
+        if (host_end[1] != '\0') {
             port_start = host_end + 2;
         }
     } else {
         const char *first_colon = strchr(text, ':');
         const char *last_colon = strrchr(text, ':');
+        if (strpbrk(text, "[]") != NULL)
+            return -1;
         if (first_colon != NULL && first_colon == last_colon) {
             host_end = first_colon;
             port_start = first_colon + 1;
+        } else if (first_colon != NULL) {
+            struct in6_addr address;
+            if (inet_pton(AF_INET6, text, &address) != 1)
+                return -1;
         }
     }
 
@@ -88,16 +110,27 @@ static int parse_target(const char *text, Target *target)
     if (port_start == NULL) {
         target->port = strdup("443");
     } else {
-        char *end = NULL;
-        long port;
+        const char *digit;
+        unsigned long port = 0;
         if (*port_start == '\0') {
             free(target->host);
             target->host = NULL;
             return -1;
         }
-        errno = 0;
-        port = strtol(port_start, &end, 10);
-        if (errno != 0 || *end != '\0' || port < 1 || port > 65535) {
+        for (digit = port_start; *digit != '\0'; digit++) {
+            if (!isdigit((unsigned char)*digit)) {
+                free(target->host);
+                target->host = NULL;
+                return -1;
+            }
+            port = port * 10 + (unsigned long)(*digit - '0');
+            if (port > 65535) {
+                free(target->host);
+                target->host = NULL;
+                return -1;
+            }
+        }
+        if (port == 0) {
             free(target->host);
             target->host = NULL;
             return -1;
@@ -505,8 +538,9 @@ static int certificate_root_ok(const CertChain *chain, X509_STORE *store,
     return 0;
 }
 
-static void run_certificate_checks(const char *host, long openssl_result,
-                                   const CertChain *chain, X509_STORE *store,
+static void run_certificate_checks(const char *host, const CertChain *chain,
+                                   X509_STORE *store,
+                                   long openssl_result,
                                    int *all_ok)
 {
     char reason[512];
@@ -653,7 +687,6 @@ static int run_trial(const Target *target, int family, unsigned int trial,
            SSL_get_version(ssl), SSL_get_cipher_name(ssl));
     print_group(ssl);
     putchar('\n');
-    *last_verify_result = SSL_get_verify_result(ssl);
     if (samples_add(samples, connect_ms, handshake_ms) != 0) {
         fprintf(stderr, "unable to store timing samples\n");
         goto cleanup;
@@ -663,6 +696,7 @@ static int run_trial(const Target *target, int family, unsigned int trial,
         fprintf(stderr, "unable to copy server certificate chain\n");
         goto cleanup;
     }
+    *last_verify_result = SSL_get_verify_result(ssl);
     result = 0;
 cleanup:
     SSL_free(ssl);
@@ -686,7 +720,6 @@ static int process_target(const Target *target, int family,
     double min_handshake = 0.0;
 
     for (i = 0; i < trials; i++) {
-        chain_clear(&chain);
         if (run_trial(target, family, i + 1, context, &chain, &samples,
                       &reached, &openssl_result) != 0)
             any_trial_failed = 1;
@@ -700,7 +733,7 @@ static int process_target(const Target *target, int family,
             printf("  chain %zu", j);
             print_certificate_name(chain.items[j]);
         }
-        run_certificate_checks(target->host, openssl_result, &chain, store,
+        run_certificate_checks(target->host, &chain, store, openssl_result,
                                &checks_ok);
         printf("  result    %s\n", checks_ok ? "PASS" : "FAIL");
     } else {
