@@ -9,7 +9,7 @@ vantage=$1
 output="measurements-${vantage}.txt"
 exec > >(tee "$output") 2>&1
 
-if ! make; then
+if ! make -B; then
     echo "Build failed; refusing to run measurements."
     exit 1
 fi
@@ -25,6 +25,7 @@ declare -A seen_as
 handshake_failures=0
 download_failures=0
 
+command -v python3 >/dev/null 2>&1 || echo "WARNING: python3 missing; AS overview lookups will be skipped." >&2
 echo "=== x2 measure.sh  vantage=${vantage} ==="
 printf 'date      '
 date -u '+%Y-%m-%dT%H:%M:%SZ'
@@ -34,7 +35,8 @@ commit=$(git rev-parse --short HEAD 2>/dev/null) || {
     echo "Cannot record the required commit: run this from a committed Git repository."
     exit 1
 }
-if ! git diff HEAD --quiet -- tlscheck.c test_tlscheck.py; then
+code_files=(tlscheck.c Makefile measure.sh test_tlscheck.py test_tlscheck_names.c)
+if [[ -n "$(git status --porcelain -- "${code_files[@]}" 2>/dev/null)" ]]; then
     commit="${commit}-dirty"
 fi
 printf 'commit    %s\n' "$commit"
@@ -52,8 +54,13 @@ ip neigh 2>&1 || true
 if [[ "$vantage" == laptop ]]; then
     echo "Laptop link details:"
     if command -v powershell.exe >/dev/null 2>&1; then
-        echo "Windows WLAN output may omit channel width or noise; use adapter-specific output if available."
-        powershell.exe -NoProfile -Command 'netsh wlan show interfaces; Get-NetAdapter | Format-Table -Auto Name, InterfaceDescription, Status, LinkSpeed, MediaType, PhysicalMediaType' 2>&1 || true
+        echo "NOTE: Windows netsh/PowerShell expose neither the negotiated channel width nor the noise floor; see report.md Q9 for the manual router/AP source."
+        powershell.exe -NoProfile -Command '
+netsh wlan show interfaces
+Get-NetAdapter | Format-Table -Auto Name, InterfaceDescription, Status, LinkSpeed, MediaType, PhysicalMediaType
+Write-Output "--- adapter channel-width settings (driver config, not negotiated) ---"
+Get-NetAdapter -Physical | Where-Object { $_.PhysicalMediaType -like "*802.11*" -or $_.InterfaceDescription -like "*Wi-Fi*" } | ForEach-Object { Get-NetAdapterAdvancedProperty -Name $_.Name | Where-Object { $_.DisplayName -like "*Width*" -or $_.DisplayName -like "*Bandwidth*" } | Format-Table -Auto DisplayName, DisplayValue }
+' 2>&1 | tr -d '\r' || true
     elif command -v iw >/dev/null 2>&1; then
         iw dev 2>&1 || true
         iw dev "$(iw dev | awk '$1 == "Interface" {print $2; exit}')" link 2>&1 || true
@@ -68,7 +75,7 @@ if [[ "$vantage" == laptop ]]; then
 fi
 
 echo
-echo "=== public address  $(date '+%H:%M:%S') ==="
+echo "=== public address  $(date -u '+%H:%M:%S') ==="
 public_address=$(curl -4 -fsS https://checkip.amazonaws.com/ 2>&1)
 public_status=$?
 printf '%s\n' "$public_address"
@@ -81,7 +88,7 @@ fetch_network_info() {
     local response
     local status
     echo
-    echo "=== who owns ${address}  $(date '+%H:%M:%S') ==="
+    echo "=== who owns ${address}  $(date -u '+%H:%M:%S') ==="
     response=$(curl -fsS --get --data-urlencode "resource=${address}" \
         'https://stat.ripe.net/data/network-info/data.json' 2>&1)
     status=$?
@@ -95,7 +102,7 @@ fetch_network_info() {
         if [[ -z "${seen_as[$asn]+present}" ]]; then
             seen_as[$asn]=1
             echo
-            echo "=== AS${asn}  $(date '+%H:%M:%S') ==="
+            echo "=== AS${asn}  $(date -u '+%H:%M:%S') ==="
             curl -fsS --get --data-urlencode "resource=AS${asn}" \
                 'https://stat.ripe.net/data/as-overview/data.json' 2>&1 || true
             echo
@@ -118,7 +125,7 @@ if [[ $public_status -eq 0 ]]; then
 fi
 
 echo
-echo "=== resolve target addresses  $(date '+%H:%M:%S') ==="
+echo "=== resolve target addresses  $(date -u '+%H:%M:%S') ==="
 all_hosts=("${hosts[@]}" "${bad_hosts[@]}")
 for host in "${all_hosts[@]}"; do
     echo "--- $host ---"
@@ -136,7 +143,7 @@ done
 
 for index in "${!hosts[@]}"; do
     echo
-    echo "=== handshake ${labels[$index]}  $(date '+%H:%M:%S') ==="
+    echo "=== handshake ${labels[$index]}  $(date -u '+%H:%M:%S') ==="
     ./tlscheck -4 -n 5 "${hosts[$index]}"
     status=$?
     echo "exit status $status"
@@ -147,7 +154,7 @@ done
 
 for index in "${!bad_hosts[@]}"; do
     echo
-    echo "=== bad certificate ${bad_labels[$index]}  $(date '+%H:%M:%S') ==="
+    echo "=== bad certificate ${bad_labels[$index]}  $(date -u '+%H:%M:%S') ==="
     ./tlscheck -4 "${bad_hosts[$index]}"
     status=$?
     echo "exit status $status"
@@ -165,7 +172,7 @@ download() {
     local trial
     for trial in 1 2; do
         echo
-        echo "=== download ${label} trial ${trial}  $(date '+%H:%M:%S') ==="
+        echo "=== download ${label} trial ${trial}  $(date -u '+%H:%M:%S') ==="
         curl -4 -f -sS -o /dev/null \
             -w 'dns=%{time_namelookup}s connect=%{time_connect}s appconnect=%{time_appconnect}s starttransfer=%{time_starttransfer}s total=%{time_total}s tuple=%{local_ip}:%{local_port} -> %{remote_ip}:%{remote_port} http=%{http_code} bytes=%{size_download} speed=%{speed_download}B/s\n' \
             "$url"
@@ -185,7 +192,7 @@ download japan 'https://ftp.jaist.ac.jp/debian/dists/trixie/main/binary-amd64/Pa
 
 for destination in mirrors.xmission.com ftp.jaist.ac.jp; do
     echo
-    echo "=== route ${destination}  $(date '+%H:%M:%S') ==="
+    echo "=== route ${destination}  $(date -u '+%H:%M:%S') ==="
     if command -v mtr >/dev/null 2>&1; then
         mtr -n -z -T -P 443 -r -c 3 "$destination" 2>&1
         status=$?
@@ -198,6 +205,7 @@ for destination in mirrors.xmission.com ftp.jaist.ac.jp; do
 done
 
 echo
-echo "=== neighbors  $(date '+%H:%M:%S') ==="
+echo "=== neighbors  $(date -u '+%H:%M:%S') ==="
 ip neigh 2>&1 || true
 echo "=== done in ${SECONDS} s, $((handshake_failures + download_failures)) failed (handshakes=${handshake_failures}, downloads=${download_failures}) ==="
+sleep 1
