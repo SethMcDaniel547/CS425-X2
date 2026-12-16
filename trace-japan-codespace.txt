@@ -1,0 +1,742 @@
+Connecting to 150.65.7.130
+CONNECTED(00000003)
+Sent TLS Record
+Header:
+  Version = TLS 1.0 (0x301)
+  Content Type = Handshake (22)
+  Length = 1543
+    ClientHello, Length=1539
+      client_version=0x303 (TLS 1.2)
+      Random:
+        gmt_unix_time=0x2CE5F3F9
+        random_bytes (len=28): 61E92203A474AB35698D7DBC24F5672378B3555BDA2BB67EA5CA7AEC
+      session_id (len=32): 0EE10D39E6882AC7F081C0E6B236D43DC198E845F7FEA8B19EA0932306451D9F
+      cipher_suites (len=60)
+        {0x13, 0x02} TLS_AES_256_GCM_SHA384
+        {0x13, 0x03} TLS_CHACHA20_POLY1305_SHA256
+        {0x13, 0x01} TLS_AES_128_GCM_SHA256
+        {0xC0, 0x2C} TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+        {0xC0, 0x30} TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+        {0x00, 0x9F} TLS_DHE_RSA_WITH_AES_256_GCM_SHA384
+        {0xCC, 0xA9} TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256
+        {0xCC, 0xA8} TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256
+        {0xCC, 0xAA} TLS_DHE_RSA_WITH_CHACHA20_POLY1305_SHA256
+        {0xC0, 0x2B} TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+        {0xC0, 0x2F} TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+        {0x00, 0x9E} TLS_DHE_RSA_WITH_AES_128_GCM_SHA256
+        {0xC0, 0x24} TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384
+        {0xC0, 0x28} TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384
+        {0x00, 0x6B} TLS_DHE_RSA_WITH_AES_256_CBC_SHA256
+        {0xC0, 0x23} TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256
+        {0xC0, 0x27} TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256
+        {0x00, 0x67} TLS_DHE_RSA_WITH_AES_128_CBC_SHA256
+        {0xC0, 0x0A} TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA
+        {0xC0, 0x14} TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA
+        {0x00, 0x39} TLS_DHE_RSA_WITH_AES_256_CBC_SHA
+        {0xC0, 0x09} TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA
+        {0xC0, 0x13} TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA
+        {0x00, 0x33} TLS_DHE_RSA_WITH_AES_128_CBC_SHA
+        {0x00, 0x9D} TLS_RSA_WITH_AES_256_GCM_SHA384
+        {0x00, 0x9C} TLS_RSA_WITH_AES_128_GCM_SHA256
+        {0x00, 0x3D} TLS_RSA_WITH_AES_256_CBC_SHA256
+        {0x00, 0x3C} TLS_RSA_WITH_AES_128_CBC_SHA256
+        {0x00, 0x35} TLS_RSA_WITH_AES_256_CBC_SHA
+        {0x00, 0x2F} TLS_RSA_WITH_AES_128_CBC_SHA
+      compression_methods (len=1)
+        No Compression (0x00)
+      extensions, length = 1406
+        extension_type=renegotiate(65281), length=1
+            <EMPTY>
+        extension_type=server_name(0), length=20
+          0000 - 00 12 00 00 0f 66 74 70-2e 6a 61 69 73 74 2e   .....ftp.jaist.
+          000f - 61 63 2e 6a 70                                 ac.jp
+        extension_type=ec_point_formats(11), length=4
+          uncompressed (0)
+          ansiX962_compressed_prime (1)
+          ansiX962_compressed_char2 (2)
+        extension_type=supported_groups(10), length=18
+          X25519MLKEM768 (4588)
+          ecdh_x25519 (29)
+          secp256r1 (P-256) (23)
+          ecdh_x448 (30)
+          secp384r1 (P-384) (24)
+          secp521r1 (P-521) (25)
+          ffdhe2048 (256)
+          ffdhe3072 (257)
+        extension_type=session_ticket(35), length=0
+        extension_type=encrypt_then_mac(22), length=0
+        extension_type=extended_master_secret(23), length=0
+        extension_type=signature_algorithms(13), length=54
+          mldsa65 (0x0905)
+          mldsa87 (0x0906)
+          mldsa44 (0x0904)
+          ecdsa_secp256r1_sha256 (0x0403)
+          ecdsa_secp384r1_sha384 (0x0503)
+          ecdsa_secp521r1_sha512 (0x0603)
+          ed25519 (0x0807)
+          ed448 (0x0808)
+          ecdsa_brainpoolP256r1tls13_sha256 (0x081a)
+          ecdsa_brainpoolP384r1tls13_sha384 (0x081b)
+          ecdsa_brainpoolP512r1tls13_sha512 (0x081c)
+          rsa_pss_pss_sha256 (0x0809)
+          rsa_pss_pss_sha384 (0x080a)
+          rsa_pss_pss_sha512 (0x080b)
+          rsa_pss_rsae_sha256 (0x0804)
+          rsa_pss_rsae_sha384 (0x0805)
+          rsa_pss_rsae_sha512 (0x0806)
+          rsa_pkcs1_sha256 (0x0401)
+          rsa_pkcs1_sha384 (0x0501)
+          rsa_pkcs1_sha512 (0x0601)
+          ecdsa_sha224 (0x0303)
+          rsa_pkcs1_sha224 (0x0301)
+          dsa_sha224 (0x0302)
+          dsa_sha256 (0x0402)
+          dsa_sha384 (0x0502)
+          dsa_sha512 (0x0602)
+        extension_type=supported_versions(43), length=5
+          TLS 1.3 (772)
+          TLS 1.2 (771)
+        extension_type=psk_key_exchange_modes(45), length=2
+          psk_dhe_ke (1)
+        extension_type=key_share(51), length=1258
+            NamedGroup: X25519MLKEM768 (4588)
+            key_exchange:  (len=1216): F7C6016D961E4E9C5CD06C2FBB91CB5A237383CA6E72775107EBB45058C0231B4E7B3CC89C530A64C423AEA5AAE4954C153AB0C142210BA9AD8510A12A6206FC4534D3F69C30B2827C1AA80A772779008234F4199419771C2BC9B7A9920A1CB3F652A6E4D083FD4B427D10ACC8807B85426E39B6C04CE34D5E9811B10708C063391A4C535FD9676A0344CCC3BC141C2AB1436A5CF91492756B9D56557D34B59DF80CB3A8410AF2037600BFAC64053CB385F278B78928548397626332838C6A03BCD666BD97C9C071C25B2A24D5009457755F9B85C61B62C3D526C8AF67BF87AC193CF7C6C059570D136F00356E5F409485BA46EBB82E00BB237CFC5865B59B3D447C89042290A8CB8404A81285514F44073DF542B546BE955504DC284C6FA2AE65C6585DF25FAFDB78B84CB934A81F10679412144E77CAC9E4726969FB83A00413BF93A21AF96144696CC7C211FCB493C481C2F8D5428A8CAAEEA58A534917D299B1B6191C7A93BE769008578B6D4B2C6B1FC5926ACB9416C89047020CFBE0A0FB333252850D3868A4FFF92EF7849F23C2A2B4D06089588640AA989A966824371CC19B9C32C073700CC6768A8EC6775561006A7448C20CD32045E1C20BE64F777A6DD26417EE67379A44494943C000515B45E1AB123BC9BE55997F7075D75C128DF43E4EF74651A98199C779A8D425F831AEFD152388559833A5AA36A72ABBEB99CF7490A1A5B79EF44DF2A0188FB0B6B3AC14BD7BB26F04B4C9F9AC6B021CDC5B66AD840162938A7F361C44126B14950AE627269239C013E2CBAEB4554E51350E00119094419A41B1A2E3BBC63876B7A2B408DB6CB2539A160595C7D426B629C2DEC205D83B53D96B3789EA4CB219C1DDA9CD29E82BB09BC65B0C086F92617E2016C77520452AC1471744B9F46088256EEB003D00B836CA322796772F536A7ED454748D731D22307A39E05598A57B50078C5823A73F0C73A57AB4E2137C5C059343D289A86A19ACF31A1A649C4EB4814F053332265F6DE92C5BB80FA497AEB41447F582328063B40AFC7E02408E7FAC4356084A69826886066B503BAE70F520D0488AA54B99CCDBB6BE61912A793D31716512B7CF393A3AA7D6C472577835810A03CB9412D8329B4956CA4070E5E48B6BA72FA77B175D09211332C5C47025A6B2A5BDE597F4BC0651C6517C0C99B8A00D43713E7E7424C588100B347E77F9B7E1E352973B8AC40B0644E0A000DD3619F86C09C27D9DA23A87F93B4B3C6CA5F96C875045BCD36AA2196C9D74C08CD4A4C11A4819099A49D34F1C98333FA7A693819554F71B96D4BDD0944EACD62C426A8410717D3C7C543C1912DABA474EE366D02884BC0A8424820F0C73805E6631CCFB29994CA5B84C17BAD5987AD0277FAA21EC6410307CB05897C30E3571099C7D4BBB588479523DE2431A31A66C9811FAA47CC2E9A3A2A470B02B71DD10152C026080993F835825B13C8FB791C7C7E153C5140D521B131EA342E660641E21C6CD5626D8903559B43468CB62272C3DDE18011BC0320210C433DB55D8E9C09C7388788BA3E1385ED590A47662A53757AF59DC0CA0C1208969B91877042304020200AA464A32BD14B5B6760F5B7B0FB54C44BE08C013B8BE9173777E02A7AD74E2DDD88C1BCA6EC5EBDA0832C334977F6180727F973C08153E4C1685E57E66CE0F194DE4E6F58515E51B836D332CDD97CF3E
+            NamedGroup: ecdh_x25519 (29)
+            key_exchange:  (len=32): 4AEAA786C0C0FF9C7591404601ADCC6CC7858DB0A4633C95027BD813D58D3901
+
+Received TLS Record
+Header:
+  Version = TLS 1.2 (0x303)
+  Content Type = Handshake (22)
+  Length = 88
+    ServerHello, Length=84
+      server_version=0x303 (TLS 1.2)
+      Random:
+        gmt_unix_time=0xCF21AD74
+        random_bytes (len=28): E59A6111BE1D8C021E65B891C2A211167ABB8C5E079E09E2C8A8339C
+      session_id (len=32): 0EE10D39E6882AC7F081C0E6B236D43DC198E845F7FEA8B19EA0932306451D9F
+      cipher_suite {0x13, 0x02} TLS_AES_256_GCM_SHA384
+      compression_method: No Compression (0x00)
+      extensions, length = 12
+        extension_type=supported_versions(43), length=2
+            TLS 1.3 (772)
+        extension_type=key_share(51), length=2
+            NamedGroup: secp256r1 (P-256) (23)
+
+Sent TLS Record
+Header:
+  Version = TLS 1.2 (0x303)
+  Content Type = ChangeCipherSpec (20)
+  Length = 1
+    change_cipher_spec (1)
+
+Sent TLS Record
+Header:
+  Version = TLS 1.2 (0x303)
+  Content Type = Handshake (22)
+  Length = 356
+    ClientHello, Length=352
+      client_version=0x303 (TLS 1.2)
+      Random:
+        gmt_unix_time=0x2CE5F3F9
+        random_bytes (len=28): 61E92203A474AB35698D7DBC24F5672378B3555BDA2BB67EA5CA7AEC
+      session_id (len=32): 0EE10D39E6882AC7F081C0E6B236D43DC198E845F7FEA8B19EA0932306451D9F
+      cipher_suites (len=60)
+        {0x13, 0x02} TLS_AES_256_GCM_SHA384
+        {0x13, 0x03} TLS_CHACHA20_POLY1305_SHA256
+        {0x13, 0x01} TLS_AES_128_GCM_SHA256
+        {0xC0, 0x2C} TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+        {0xC0, 0x30} TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+        {0x00, 0x9F} TLS_DHE_RSA_WITH_AES_256_GCM_SHA384
+        {0xCC, 0xA9} TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256
+        {0xCC, 0xA8} TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256
+        {0xCC, 0xAA} TLS_DHE_RSA_WITH_CHACHA20_POLY1305_SHA256
+        {0xC0, 0x2B} TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+        {0xC0, 0x2F} TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+        {0x00, 0x9E} TLS_DHE_RSA_WITH_AES_128_GCM_SHA256
+        {0xC0, 0x24} TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384
+        {0xC0, 0x28} TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384
+        {0x00, 0x6B} TLS_DHE_RSA_WITH_AES_256_CBC_SHA256
+        {0xC0, 0x23} TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256
+        {0xC0, 0x27} TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256
+        {0x00, 0x67} TLS_DHE_RSA_WITH_AES_128_CBC_SHA256
+        {0xC0, 0x0A} TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA
+        {0xC0, 0x14} TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA
+        {0x00, 0x39} TLS_DHE_RSA_WITH_AES_256_CBC_SHA
+        {0xC0, 0x09} TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA
+        {0xC0, 0x13} TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA
+        {0x00, 0x33} TLS_DHE_RSA_WITH_AES_128_CBC_SHA
+        {0x00, 0x9D} TLS_RSA_WITH_AES_256_GCM_SHA384
+        {0x00, 0x9C} TLS_RSA_WITH_AES_128_GCM_SHA256
+        {0x00, 0x3D} TLS_RSA_WITH_AES_256_CBC_SHA256
+        {0x00, 0x3C} TLS_RSA_WITH_AES_128_CBC_SHA256
+        {0x00, 0x35} TLS_RSA_WITH_AES_256_CBC_SHA
+        {0x00, 0x2F} TLS_RSA_WITH_AES_128_CBC_SHA
+      compression_methods (len=1)
+        No Compression (0x00)
+      extensions, length = 219
+        extension_type=renegotiate(65281), length=1
+            <EMPTY>
+        extension_type=server_name(0), length=20
+          0000 - 00 12 00 00 0f 66 74 70-2e 6a 61 69 73 74 2e   .....ftp.jaist.
+          000f - 61 63 2e 6a 70                                 ac.jp
+        extension_type=ec_point_formats(11), length=4
+          uncompressed (0)
+          ansiX962_compressed_prime (1)
+          ansiX962_compressed_char2 (2)
+        extension_type=supported_groups(10), length=18
+          X25519MLKEM768 (4588)
+          ecdh_x25519 (29)
+          secp256r1 (P-256) (23)
+          ecdh_x448 (30)
+          secp384r1 (P-384) (24)
+          secp521r1 (P-521) (25)
+          ffdhe2048 (256)
+          ffdhe3072 (257)
+        extension_type=session_ticket(35), length=0
+        extension_type=encrypt_then_mac(22), length=0
+        extension_type=extended_master_secret(23), length=0
+        extension_type=signature_algorithms(13), length=54
+          mldsa65 (0x0905)
+          mldsa87 (0x0906)
+          mldsa44 (0x0904)
+          ecdsa_secp256r1_sha256 (0x0403)
+          ecdsa_secp384r1_sha384 (0x0503)
+          ecdsa_secp521r1_sha512 (0x0603)
+          ed25519 (0x0807)
+          ed448 (0x0808)
+          ecdsa_brainpoolP256r1tls13_sha256 (0x081a)
+          ecdsa_brainpoolP384r1tls13_sha384 (0x081b)
+          ecdsa_brainpoolP512r1tls13_sha512 (0x081c)
+          rsa_pss_pss_sha256 (0x0809)
+          rsa_pss_pss_sha384 (0x080a)
+          rsa_pss_pss_sha512 (0x080b)
+          rsa_pss_rsae_sha256 (0x0804)
+          rsa_pss_rsae_sha384 (0x0805)
+          rsa_pss_rsae_sha512 (0x0806)
+          rsa_pkcs1_sha256 (0x0401)
+          rsa_pkcs1_sha384 (0x0501)
+          rsa_pkcs1_sha512 (0x0601)
+          ecdsa_sha224 (0x0303)
+          rsa_pkcs1_sha224 (0x0301)
+          dsa_sha224 (0x0302)
+          dsa_sha256 (0x0402)
+          dsa_sha384 (0x0502)
+          dsa_sha512 (0x0602)
+        extension_type=supported_versions(43), length=5
+          TLS 1.3 (772)
+          TLS 1.2 (771)
+        extension_type=psk_key_exchange_modes(45), length=2
+          psk_dhe_ke (1)
+        extension_type=key_share(51), length=71
+            NamedGroup: secp256r1 (P-256) (23)
+            key_exchange:  (len=65): 04EA0D749DEE11D2922AC22C2259B5CB31AD7C03564025C1B99505329A1CD7BE7CBF600D3C6BF339F328FEC24FDEAB3387F1D356653B628579F4C78E0477673784
+
+Received TLS Record
+Header:
+  Version = TLS 1.2 (0x303)
+  Content Type = ChangeCipherSpec (20)
+  Length = 1
+    change_cipher_spec (1)
+
+Received TLS Record
+Header:
+  Version = TLS 1.2 (0x303)
+  Content Type = Handshake (22)
+  Length = 155
+    ServerHello, Length=151
+      server_version=0x303 (TLS 1.2)
+      Random:
+        gmt_unix_time=0xC3C455A8
+        random_bytes (len=28): 2515F6AFA9761728CEC5AE828ABDDB76704E075DFD66A8FC80F036EE
+      session_id (len=32): 0EE10D39E6882AC7F081C0E6B236D43DC198E845F7FEA8B19EA0932306451D9F
+      cipher_suite {0x13, 0x02} TLS_AES_256_GCM_SHA384
+      compression_method: No Compression (0x00)
+      extensions, length = 79
+        extension_type=supported_versions(43), length=2
+            TLS 1.3 (772)
+        extension_type=key_share(51), length=69
+            NamedGroup: secp256r1 (P-256) (23)
+            key_exchange:  (len=65): 0468F1C10F93D0DFA27EAAFB91D9381CA726D5D747F4DA9B2178687DC7CF610546F12BBF1886AF1BF93F65493F05E4AA3887312CA1043F11A1C488853AFFA65D21
+
+Received TLS Record
+Header:
+  Version = TLS 1.2 (0x303)
+  Content Type = ApplicationData (23)
+  Length = 27
+  Inner Content Type = Handshake (22)
+    EncryptedExtensions, Length=6
+      extensions, length = 4
+        extension_type=server_name(0), length=0
+
+Received TLS Record
+Header:
+  Version = TLS 1.2 (0x303)
+  Content Type = ApplicationData (23)
+  Length = 3427
+  Inner Content Type = Handshake (22)
+    Certificate, Length=3406
+      context (len=0): 
+      certificate_list, length=3402
+        ASN.1Cert, length=904
+------details-----
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            06:bb:a0:43:31:2c:be:2d:71:f8:03:e9:80:6a:d8:f0:c7:2e
+        Signature Algorithm: ecdsa-with-SHA384
+        Issuer: C = US, O = Let's Encrypt, CN = YE2
+        Validity
+            Not Before: Nov 22 15:42:48 2026 GMT
+            Not After : Feb 20 15:42:47 2027 GMT
+        Subject: CN = ftp.jaist.ac.jp
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (256 bit)
+                pub:
+                    04:87:d2:56:2b:52:46:1e:95:ed:57:f0:3b:e7:30:
+                    2b:e9:b4:a2:fa:a9:4a:ca:b4:b4:8e:c7:21:37:d9:
+                    2e:87:1d:be:2f:55:96:3f:71:d0:17:71:c7:83:f0:
+                    d0:00:40:d7:5a:14:6a:f0:be:ae:80:85:a6:0f:2f:
+                    12:39:dc:b4:0b
+                ASN1 OID: prime256v1
+                NIST CURVE: P-256
+        X509v3 extensions:
+            X509v3 Key Usage: critical
+                Digital Signature
+            X509v3 Extended Key Usage: 
+                TLS Web Server Authentication
+            X509v3 Basic Constraints: critical
+                CA:FALSE
+            X509v3 Subject Key Identifier: 
+                2C:AA:86:90:46:42:72:3B:20:BE:DE:1D:58:92:EF:5A:D3:ED:C5:7C
+            X509v3 Authority Key Identifier: 
+                B9:59:F2:8E:CF:22:F0:86:D3:37:48:FF:76:14:18:BA:82:D8:55:87
+            Authority Information Access: 
+                CA Issuers - URI:http://ye2.i.lencr.org/
+            X509v3 Subject Alternative Name: 
+                DNS:ftp.jaist.ac.jp
+            X509v3 Certificate Policies: 
+                Policy: 2.23.140.1.2.1
+            X509v3 CRL Distribution Points: 
+                Full Name:
+                  URI:http://ye2.c.lencr.org/47.crl
+
+            CT Precertificate SCTs: 
+                Signed Certificate Timestamp:
+                    Version   : v1 (0x0)
+                    Log ID    : 1C:9F:68:2C:E9:FA:F0:45:69:50:F8:1B:96:8A:87:DD:
+                                DB:32:10:D8:4C:E6:C8:B2:E3:82:52:4A:C4:CF:59:9F
+                    Timestamp : Nov 22 16:41:18.135 2026 GMT
+                    Extensions: none
+                    Signature : ecdsa-with-SHA256
+                                30:44:02:20:50:69:F2:33:99:C4:70:09:2F:6D:52:0F:
+                                6D:C5:6E:B8:7B:B8:2A:03:D6:6C:91:17:F4:32:0E:19:
+                                1D:A0:B4:5A:02:20:29:77:08:A9:D5:C8:F9:EA:FB:79:
+                                A6:7C:D9:58:01:7E:75:72:E4:A1:83:44:56:F0:F8:BC:
+                                AC:93:75:25:04:1A
+                Signed Certificate Timestamp:
+                    Version   : v1 (0x0)
+                    Log ID    : 46:A2:39:67:C6:0D:B6:46:87:C6:6F:3D:F9:99:94:76:
+                                93:A6:A6:11:20:84:57:D5:55:E7:E3:D0:A1:D9:B6:46
+                    Timestamp : Nov 22 16:41:20.096 2026 GMT
+                    Extensions: none
+                    Signature : ecdsa-with-SHA256
+                                30:45:02:20:53:16:48:36:E4:5A:08:91:BB:4D:C6:9B:
+                                21:3C:F5:4C:78:48:6E:7A:34:10:E8:C4:26:7D:1F:A4:
+                                C7:F5:B8:68:02:21:00:A6:40:64:01:13:CD:81:76:18:
+                                F0:3A:D7:78:E5:8E:6C:3E:B4:F5:DF:55:7B:5C:E1:C4:
+                                D3:44:59:0C:3F:5A:62
+    Signature Algorithm: ecdsa-with-SHA384
+    Signature Value:
+        30:66:02:31:00:f9:fe:48:12:df:f1:6b:b1:69:79:f7:aa:6f:
+        5e:55:45:3b:bb:ca:8a:de:2d:aa:21:44:84:3d:58:98:66:0a:
+        56:ce:0f:fe:37:03:de:53:1b:f3:81:e5:61:ad:27:67:72:02:
+        31:00:ad:3a:2d:3a:39:12:a7:ff:44:f3:40:6b:ff:3a:54:4b:
+        bc:c6:7f:9b:01:5d:5e:4e:40:e7:e0:94:67:9d:db:47:54:39:
+        7e:1a:0c:b7:c6:54:10:65:3c:c7:cb:5f:4f:c0
+-----BEGIN CERTIFICATE-----
+MIIDhDCCAwmgAwIBAgISBrugQzEsvi1x+APpgGrY8McuMAoGCCqGSM49BAMDMDMx
+CzAJBgNVBAYTAlVTMRYwFAYDVQQKEw1MZXQncyBFbmNyeXB0MQwwCgYDVQQDEwNZ
+RTIwHhcNMjYxMTIyMTU0MjQ4WhcNMjcwMjIwMTU0MjQ3WjAaMRgwFgYDVQQDEw9m
+dHAuamFpc3QuYWMuanAwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASH0lYrUkYe
+le1X8DvnMCvptKL6qUrKtLSOxyE32S6HHb4vVZY/cdAXcceD8NAAQNdaFGrwvq6A
+haYPLxI53LQLo4ICFDCCAhAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsG
+AQUFBwMBMAwGA1UdEwEB/wQCMAAwHQYDVR0OBBYEFCyqhpBGQnI7IL7eHViS71rT
+7cV8MB8GA1UdIwQYMBaAFLlZ8o7PIvCG0zdI/3YUGLqC2FWHMDMGCCsGAQUFBwEB
+BCcwJTAjBggrBgEFBQcwAoYXaHR0cDovL3llMi5pLmxlbmNyLm9yZy8wGgYDVR0R
+BBMwEYIPZnRwLmphaXN0LmFjLmpwMBMGA1UdIAQMMAowCAYGZ4EMAQIBMC4GA1Ud
+HwQnMCUwI6AhoB+GHWh0dHA6Ly95ZTIuYy5sZW5jci5vcmcvNDcuY3JsMIIBAwYK
+KwYBBAHWeQIEAgSB9ASB8QDvAHUAHJ9oLOn68EVpUPgbloqH3dsyENhM5siy44JS
+SsTPWZ8AAAGiBCIsNwAABAMARjBEAiBQafIzmcRwCS9tUg9txW64e7gqA9ZskRf0
+Mg4ZHaC0WgIgKXcIqdXI+er7eaZ82VgBfnVy5KGDRFbw+Lysk3UlBBoAdgBGojln
+xg22RofGbz35mZR2k6amESCEV9VV5+PQodm2RgAAAaIEIjPgAAAEAwBHMEUCIFMW
+SDbkWgiRu03GmyE89Ux4SG56NBDoxCZ9H6TH9bhoAiEApkBkARPNgXYY8DrXeOWO
+bD609d9Ve1zhxNNEWQw/WmIwCgYIKoZIzj0EAwMDaQAwZgIxAPn+SBLf8WuxaXn3
+qm9eVUU7u8qK3i2qIUSEPViYZgpWzg/+NwPeUxvzgeVhrSdncgIxAK06LTo5Eqf/
+RPNAa/86VEu8xn+bAV1eTkDn4JRnndtHVDl+Ggy3xlQQZTzHy19PwA==
+-----END CERTIFICATE-----
+------------------
+        No extensions
+        ASN.1Cert, length=656
+------details-----
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            4d:f3:b1:5d:d6:c0:78:4c:50:7c:d3:7b:58:e6:f1:15
+        Signature Algorithm: ecdsa-with-SHA384
+        Issuer: C = US, O = ISRG, CN = Root YE
+        Validity
+            Not Before: Sep  3 00:00:00 2025 GMT
+            Not After : Sep  2 23:59:59 2028 GMT
+        Subject: C = US, O = Let's Encrypt, CN = YE2
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (384 bit)
+                pub:
+                    04:71:9a:b4:33:91:d6:c4:10:bd:cc:a9:7b:77:74:
+                    94:2d:b5:87:38:ed:ac:64:74:34:c7:b9:de:53:3e:
+                    a3:36:cf:9b:92:0f:97:26:93:45:ab:1e:55:97:be:
+                    79:6f:a8:12:ea:88:1d:f8:92:5b:b1:21:b9:8c:c8:
+                    08:aa:df:f6:03:e9:ef:34:fe:f5:76:e7:d2:bc:5d:
+                    02:1d:8c:55:e5:a1:83:9a:d2:62:14:ef:57:fb:1d:
+                    0d:3d:3e:f6:03:97:0f
+                ASN1 OID: secp384r1
+                NIST CURVE: P-384
+        X509v3 extensions:
+            X509v3 Key Usage: critical
+                Digital Signature, Certificate Sign, CRL Sign
+            X509v3 Extended Key Usage: 
+                TLS Web Server Authentication
+            X509v3 Basic Constraints: critical
+                CA:TRUE, pathlen:0
+            X509v3 Subject Key Identifier: 
+                B9:59:F2:8E:CF:22:F0:86:D3:37:48:FF:76:14:18:BA:82:D8:55:87
+            X509v3 Authority Key Identifier: 
+                A3:C8:26:5A:8E:A1:4C:D0:35:63:FC:9B:23:C8:3A:AE:56:F3:4F:56
+            Authority Information Access: 
+                CA Issuers - URI:http://ye.i.lencr.org/
+            X509v3 Certificate Policies: 
+                Policy: 2.23.140.1.2.1
+            X509v3 CRL Distribution Points: 
+                Full Name:
+                  URI:http://ye.c.lencr.org/
+
+    Signature Algorithm: ecdsa-with-SHA384
+    Signature Value:
+        30:66:02:31:00:c8:72:7c:39:75:c6:4b:37:d7:df:ca:75:e7:
+        9e:42:c3:fe:2b:52:24:4c:9c:24:f6:f7:b1:19:33:7a:a0:68:
+        c2:ea:7b:bc:eb:00:c1:aa:a8:0a:73:67:fe:38:7d:c3:27:02:
+        31:00:89:33:a0:8f:95:a3:82:e2:94:18:61:b2:6d:54:f6:1b:
+        0c:aa:c8:6f:61:0a:93:93:69:3a:91:3a:fd:7b:6d:41:86:55:
+        ff:78:22:94:1f:65:f8:27:3f:0c:e5:70:9b:28
+-----BEGIN CERTIFICATE-----
+MIICjDCCAhGgAwIBAgIQTfOxXdbAeExQfNN7WObxFTAKBggqhkjOPQQDAzAuMQsw
+CQYDVQQGEwJVUzENMAsGA1UEChMESVNSRzEQMA4GA1UEAxMHUm9vdCBZRTAeFw0y
+NTA5MDMwMDAwMDBaFw0yODA5MDIyMzU5NTlaMDMxCzAJBgNVBAYTAlVTMRYwFAYD
+VQQKEw1MZXQncyBFbmNyeXB0MQwwCgYDVQQDEwNZRTIwdjAQBgcqhkjOPQIBBgUr
+gQQAIgNiAARxmrQzkdbEEL3MqXt3dJQttYc47axkdDTHud5TPqM2z5uSD5cmk0Wr
+HlWXvnlvqBLqiB34kluxIbmMyAiq3/YD6e80/vV259K8XQIdjFXloYOa0mIU71f7
+HQ09PvYDlw+jge4wgeswDgYDVR0PAQH/BAQDAgGGMBMGA1UdJQQMMAoGCCsGAQUF
+BwMBMBIGA1UdEwEB/wQIMAYBAf8CAQAwHQYDVR0OBBYEFLlZ8o7PIvCG0zdI/3YU
+GLqC2FWHMB8GA1UdIwQYMBaAFKPIJlqOoUzQNWP8myPIOq5W809WMDIGCCsGAQUF
+BwEBBCYwJDAiBggrBgEFBQcwAoYWaHR0cDovL3llLmkubGVuY3Iub3JnLzATBgNV
+HSAEDDAKMAgGBmeBDAECATAnBgNVHR8EIDAeMBygGqAYhhZodHRwOi8veWUuYy5s
+ZW5jci5vcmcvMAoGCCqGSM49BAMDA2kAMGYCMQDIcnw5dcZLN9ffynXnnkLD/itS
+JEycJPb3sRkzeqBowup7vOsAwaqoCnNn/jh9wycCMQCJM6CPlaOC4pQYYbJtVPYb
+DKrIb2EKk5NpOpE6/XttQYZV/3gilB9l+Cc/DOVwmyg=
+-----END CERTIFICATE-----
+------------------
+        No extensions
+        ASN.1Cert, length=682
+------details-----
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            87:21:65:fc:34:b6:e5:fb:a8:ad:d5:b3:70:5f:b5:3a
+        Signature Algorithm: ecdsa-with-SHA384
+        Issuer: C = US, O = Internet Security Research Group, CN = ISRG Root X2
+        Validity
+            Not Before: May 13 00:00:00 2026 GMT
+            Not After : Sep  2 23:59:59 2032 GMT
+        Subject: C = US, O = ISRG, CN = Root YE
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (384 bit)
+                pub:
+                    04:3c:12:ff:ab:e1:ad:c5:6a:71:b0:68:fb:08:1d:
+                    23:77:f0:9f:dc:7b:0c:d2:49:39:8f:e5:4c:eb:62:
+                    d2:f9:30:b9:13:7c:ed:18:44:85:31:f5:ec:4e:d7:
+                    c8:58:d6:b0:f6:21:20:fb:7f:c3:33:aa:c5:37:76:
+                    6f:ee:19:24:dc:bd:20:3d:38:63:2c:05:f5:4e:73:
+                    6a:c0:d5:c8:64:8d:12:b5:4d:b7:3f:2e:48:68:79:
+                    8b:35:bc:ee:3e:fb:19
+                ASN1 OID: secp384r1
+                NIST CURVE: P-384
+        X509v3 extensions:
+            X509v3 Key Usage: critical
+                Certificate Sign, CRL Sign
+            X509v3 Extended Key Usage: 
+                TLS Web Server Authentication
+            X509v3 Basic Constraints: critical
+                CA:TRUE
+            X509v3 Subject Key Identifier: 
+                A3:C8:26:5A:8E:A1:4C:D0:35:63:FC:9B:23:C8:3A:AE:56:F3:4F:56
+            X509v3 Authority Key Identifier: 
+                7C:42:96:AE:DE:4B:48:3B:FA:92:F8:9E:8C:CF:6D:8B:A9:72:37:95
+            Authority Information Access: 
+                CA Issuers - URI:http://x2.i.lencr.org/
+            X509v3 Certificate Policies: 
+                Policy: 2.23.140.1.2.1
+            X509v3 CRL Distribution Points: 
+                Full Name:
+                  URI:http://x2.c.lencr.org/
+
+    Signature Algorithm: ecdsa-with-SHA384
+    Signature Value:
+        30:66:02:31:00:c5:35:f5:60:ad:9b:15:4d:0f:c5:07:05:94:
+        68:99:ae:3d:67:b8:cf:b3:ae:03:99:ad:1e:4e:ed:4e:0a:15:
+        5b:07:fd:89:ec:65:77:9e:f6:0a:03:1e:78:ba:4d:46:f5:02:
+        31:00:ed:26:88:b5:49:bb:c3:cb:36:25:d7:5e:48:84:fe:0b:
+        0a:dc:24:d1:4c:5f:da:7a:8e:1b:31:7e:36:67:0e:34:72:c4:
+        54:e8:00:b6:ea:14:96:d7:f2:16:69:ab:3a:76
+-----BEGIN CERTIFICATE-----
+MIICpjCCAiugAwIBAgIRAIchZfw0tuX7qK3Vs3BftTowCgYIKoZIzj0EAwMwTzEL
+MAkGA1UEBhMCVVMxKTAnBgNVBAoTIEludGVybmV0IFNlY3VyaXR5IFJlc2VhcmNo
+IEdyb3VwMRUwEwYDVQQDEwxJU1JHIFJvb3QgWDIwHhcNMjYwNTEzMDAwMDAwWhcN
+MzIwOTAyMjM1OTU5WjAuMQswCQYDVQQGEwJVUzENMAsGA1UEChMESVNSRzEQMA4G
+A1UEAxMHUm9vdCBZRTB2MBAGByqGSM49AgEGBSuBBAAiA2IABDwS/6vhrcVqcbBo
++wgdI3fwn9x7DNJJOY/lTOti0vkwuRN87RhEhTH17E7XyFjWsPYhIPt/wzOqxTd2
+b+4ZJNy9ID04YywF9U5zasDVyGSNErVNtz8uSGh5izW87j77GaOB6zCB6DAOBgNV
+HQ8BAf8EBAMCAQYwEwYDVR0lBAwwCgYIKwYBBQUHAwEwDwYDVR0TAQH/BAUwAwEB
+/zAdBgNVHQ4EFgQUo8gmWo6hTNA1Y/ybI8g6rlbzT1YwHwYDVR0jBBgwFoAUfEKW
+rt5LSDv6kviejM9ti6lyN5UwMgYIKwYBBQUHAQEEJjAkMCIGCCsGAQUFBzAChhZo
+dHRwOi8veDIuaS5sZW5jci5vcmcvMBMGA1UdIAQMMAowCAYGZ4EMAQIBMCcGA1Ud
+HwQgMB4wHKAaoBiGFmh0dHA6Ly94Mi5jLmxlbmNyLm9yZy8wCgYIKoZIzj0EAwMD
+aQAwZgIxAMU19WCtmxVND8UHBZRoma49Z7jPs64Dma0eTu1OChVbB/2J7GV3nvYK
+Ax54uk1G9QIxAO0miLVJu8PLNiXXXkiE/gsK3CTRTF/aeo4bMX42Zw40csRU6AC2
+6hSW1/IWaas6dg==
+-----END CERTIFICATE-----
+------------------
+        No extensions
+        ASN.1Cert, length=1140
+------details-----
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            6c:8f:1d:c7:27:c7:11:7f:7b:af:85:3a:c9:80:f9:cd
+        Signature Algorithm: sha256WithRSAEncryption
+        Issuer: C = US, O = Internet Security Research Group, CN = ISRG Root X1
+        Validity
+            Not Before: May 13 00:00:00 2026 GMT
+            Not After : Sep  2 23:59:59 2032 GMT
+        Subject: C = US, O = Internet Security Research Group, CN = ISRG Root X2
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (384 bit)
+                pub:
+                    04:cd:9b:d5:9f:80:83:0a:ec:09:4a:f3:16:4a:3e:
+                    5c:cf:77:ac:de:67:05:0d:1d:07:b6:dc:16:fb:5a:
+                    8b:14:db:e2:71:60:c4:ba:45:95:11:89:8e:ea:06:
+                    df:f7:2a:16:1c:a4:b9:c5:c5:32:e0:03:e0:1e:82:
+                    18:38:8b:d7:45:d8:0a:6a:6e:e6:00:77:fb:02:51:
+                    7d:22:d8:0a:6e:9a:5b:77:df:f0:fa:41:ec:39:dc:
+                    75:ca:68:07:0c:1f:ea
+                ASN1 OID: secp384r1
+                NIST CURVE: P-384
+        X509v3 extensions:
+            X509v3 Key Usage: critical
+                Certificate Sign, CRL Sign
+            X509v3 Extended Key Usage: 
+                TLS Web Server Authentication, TLS Web Client Authentication
+            X509v3 Basic Constraints: critical
+                CA:TRUE
+            X509v3 Subject Key Identifier: 
+                7C:42:96:AE:DE:4B:48:3B:FA:92:F8:9E:8C:CF:6D:8B:A9:72:37:95
+            X509v3 Authority Key Identifier: 
+                79:B4:59:E6:7B:B6:E5:E4:01:73:80:08:88:C8:1A:58:F6:E9:9B:6E
+            Authority Information Access: 
+                CA Issuers - URI:http://x1.i.lencr.org/
+            X509v3 Certificate Policies: 
+                Policy: 2.23.140.1.2.1
+            X509v3 CRL Distribution Points: 
+                Full Name:
+                  URI:http://x1.c.lencr.org/
+
+    Signature Algorithm: sha256WithRSAEncryption
+    Signature Value:
+        3d:bf:7b:d7:eb:98:cc:4d:a4:25:74:de:a5:07:7a:08:3e:31:
+        5d:b0:cf:de:b8:e1:8a:17:76:ab:47:f1:1c:96:61:c0:4e:ef:
+        17:e3:8c:61:17:75:4d:5e:fe:8d:0e:90:41:62:ca:75:02:39:
+        22:24:fe:f2:cb:a3:bb:6d:cf:a0:8f:01:e3:65:59:f0:b4:5c:
+        d9:28:19:e5:a0:2b:a8:e3:5e:fa:33:05:a1:ae:18:7e:67:d1:
+        47:e8:b2:13:1e:59:3b:94:46:a3:4d:e4:6d:34:b1:25:c3:4c:
+        1a:e9:a7:6f:a6:82:f7:59:42:36:fc:2b:5d:53:60:c0:36:e5:
+        00:3e:60:73:5f:6c:81:0b:d0:19:e2:02:12:92:da:0b:27:26:
+        34:b3:ad:d6:4b:23:e1:19:ed:21:32:a9:d4:76:ae:48:dd:d4:
+        ab:ad:2c:35:3e:9f:74:c5:cb:18:e7:89:95:46:ba:be:18:96:
+        13:0f:de:66:3f:75:5f:79:22:bb:80:92:48:ce:66:27:ab:ea:
+        11:81:74:48:19:5d:7b:da:0b:3f:6e:f6:25:44:69:db:08:13:
+        be:69:00:62:fc:a0:75:79:bf:17:40:44:38:a8:b5:1a:6e:depth=3 C=US, O=Internet Security Research Group, CN=ISRG Root X2
+verify return:1
+depth=2 C=US, O=ISRG, CN=Root YE
+verify return:1
+depth=1 C=US, O=Let's Encrypt, CN=YE2
+verify return:1
+depth=0 CN=ftp.jaist.ac.jp
+verify return:1
+97:
+        52:0d:fd:46:70:cc:06:eb:7d:41:5c:c3:51:e4:01:c6:03:fe:
+        69:59:7e:74:36:89:e0:85:d8:c4:bb:8f:75:61:bf:b2:4f:0c:
+        aa:78:e5:f9:b2:92:6c:d8:35:2a:ee:99:15:b4:ba:91:45:28:
+        30:4e:a0:5e:e1:b0:e6:fb:a0:bc:87:4b:e5:1f:b7:a8:ce:51:
+        f3:ab:a2:08:fc:61:4c:77:f2:12:9b:d8:ad:b4:af:8d:8e:82:
+        c4:9d:0d:dc:5d:79:85:9c:31:2d:d2:6f:a9:b0:25:e4:99:11:
+        8c:49:da:06:97:9c:34:8f:68:a8:61:ac:d9:18:c2:58:f2:55:
+        0c:ab:e0:da:be:30:42:72:b5:73:53:9c:7a:9a:01:ca:cd:c1:
+        99:55:a5:c2:4b:d4:a0:67:32:b3:23:3f:b7:9a:9e:f5:30:2f:
+        71:58:8f:77:05:d7:b8:ed:6e:82:ed:ee:02:e8:8b:8f:b6:ad:
+        66:45:be:7f:b0:e7:88:e6:77:f1:48:ba:18:59:70:46:94:ff:
+        0b:d4:e8:15:0d:32:d7:15:aa:e5:46:1e:9e:e2:b5:07:83:b6:
+        1e:63:f9:72:f7:8f:85:89:d9:20:01:c3:35:25:e8:e7:98:76:
+        0a:48:b7:f2:13:65:af:a9:4d:3d:26:43:fa:f9:5f:20:38:30:
+        40:22:69:b9:fb:5c:98:ef:08:44:65:17:67:5c:9f:6c:2a:27:
+        0f:82:ad:e4:e4:91:0d:91
+-----BEGIN CERTIFICATE-----
+MIIEcDCCAligAwIBAgIQbI8dxyfHEX97r4U6yYD5zTANBgkqhkiG9w0BAQsFADBP
+MQswCQYDVQQGEwJVUzEpMCcGA1UEChMgSW50ZXJuZXQgU2VjdXJpdHkgUmVzZWFy
+Y2ggR3JvdXAxFTATBgNVBAMTDElTUkcgUm9vdCBYMTAeFw0yNjA1MTMwMDAwMDBa
+Fw0zMjA5MDIyMzU5NTlaME8xCzAJBgNVBAYTAlVTMSkwJwYDVQQKEyBJbnRlcm5l
+dCBTZWN1cml0eSBSZXNlYXJjaCBHcm91cDEVMBMGA1UEAxMMSVNSRyBSb290IFgy
+MHYwEAYHKoZIzj0CAQYFK4EEACIDYgAEzZvVn4CDCuwJSvMWSj5cz3es3mcFDR0H
+ttwW+1qLFNvicWDEukWVEYmO6gbf9yoWHKS5xcUy4APgHoIYOIvXRdgKam7mAHf7
+AlF9ItgKbppbd9/w+kHsOdx1ymgHDB/qo4H1MIHyMA4GA1UdDwEB/wQEAwIBBjAd
+BgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDwYDVR0TAQH/BAUwAwEB/zAd
+BgNVHQ4EFgQUfEKWrt5LSDv6kviejM9ti6lyN5UwHwYDVR0jBBgwFoAUebRZ5nu2
+5eQBc4AIiMgaWPbpm24wMgYIKwYBBQUHAQEEJjAkMCIGCCsGAQUFBzAChhZodHRw
+Oi8veDEuaS5sZW5jci5vcmcvMBMGA1UdIAQMMAowCAYGZ4EMAQIBMCcGA1UdHwQg
+MB4wHKAaoBiGFmh0dHA6Ly94MS5jLmxlbmNyLm9yZy8wDQYJKoZIhvcNAQELBQAD
+ggIBAD2/e9frmMxNpCV03qUHegg+MV2wz9644YoXdqtH8RyWYcBO7xfjjGEXdU1e
+/o0OkEFiynUCOSIk/vLLo7ttz6CPAeNlWfC0XNkoGeWgK6jjXvozBaGuGH5n0Ufo
+shMeWTuURqNN5G00sSXDTBrpp2+mgvdZQjb8K11TYMA25QA+YHNfbIEL0BniAhKS
+2gsnJjSzrdZLI+EZ7SEyqdR2rkjd1KutLDU+n3TFyxjniZVGur4YlhMP3mY/dV95
+IruAkkjOZier6hGBdEgZXXvaCz9u9iVEadsIE75pAGL8oHV5vxdARDiotRpul1IN
+/UZwzAbrfUFcw1HkAcYD/mlZfnQ2ieCF2MS7j3Vhv7JPDKp45fmykmzYNSrumRW0
+upFFKDBOoF7hsOb7oLyHS+Uft6jOUfOrogj8YUx38hKb2K20r42OgsSdDdxdeYWc
+MS3Sb6mwJeSZEYxJ2gaXnDSPaKhhrNkYwljyVQyr4Nq+MEJytXNTnHqaAcrNwZlV
+pcJL1KBnMrMjP7eanvUwL3FYj3cF17jtboLt7gLoi4+2rWZFvn+w54jmd/FIuhhZ
+cEaU/wvU6BUNMtcVquVGHp7itQeDth5j+XL3j4WJ2SABwzUl6OeYdgpIt/ITZa+p
+TT0mQ/r5XyA4MEAiabn7XJjvCERlF2dcn2wqJw+CreTkkQ2R
+-----END CERTIFICATE-----
+------------------
+        No extensions
+
+Received TLS Record
+Header:
+  Version = TLS 1.2 (0x303)
+  Content Type = ApplicationData (23)
+  Length = 97
+  Inner Content Type = Handshake (22)
+    CertificateVerify, Length=76
+      Signature Algorithm: ecdsa_secp256r1_sha256 (0x0403)
+      Signature (len=72): 30460221009E7B7644EF2F631EEF5A224D2DFDF97DC8C3403CA93C84F5613F196158CD2023022100D8C2C7CE71F4623D498003D7E11191DEAF7F4AE8B446C0627D912BF9667E4459
+
+Received TLS Record
+Header:
+  Version = TLS 1.2 (0x303)
+  Content Type = ApplicationData (23)
+  Length = 69
+  Inner Content Type = Handshake (22)
+    Finished, Length=48
+      verify_data (len=48): 1B3032F316B309693AD12A74FCAE3D61BC9750D586B416CD8CF849D6C799853BBBD318560BCB0888D0C8CD7E80C4DC97
+
+Sent TLS Record
+Header:
+  Version = TLS 1.2 (0x303)
+  Content Type = ApplicationData (23)
+  Length = 69
+  Inner Content Type = Handshake (22)
+    Finished, Length=48
+      verify_data (len=48): 30788D143CBCE268040005D17C28A741CE5AA2BFF592D2C7B3EB4C0B4728DFE9864392E8B29F464FB772E5E18F2AD69C
+
+---
+Certificate chain
+ 0 s:CN=ftp.jaist.ac.jp
+   i:C=US, O=Let's Encrypt, CN=YE2
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA384
+   v:NotBefore: Nov 22 15:42:48 2026 GMT; NotAfter: Feb 20 15:42:47 2027 GMT
+ 1 s:C=US, O=Let's Encrypt, CN=YE2
+   i:C=US, O=ISRG, CN=Root YE
+   a:PKEY: EC, (secp384r1); sigalg: ecdsa-with-SHA384
+   v:NotBefore: Sep  3 00:00:00 2025 GMT; NotAfter: Sep  2 23:59:59 2028 GMT
+ 2 s:C=US, O=ISRG, CN=Root YE
+   i:C=US, O=Internet Security Research Group, CN=ISRG Root X2
+   a:PKEY: EC, (secp384r1); sigalg: ecdsa-with-SHA384
+   v:NotBefore: May 13 00:00:00 2026 GMT; NotAfter: Sep  2 23:59:59 2032 GMT
+ 3 s:C=US, O=Internet Security Research Group, CN=ISRG Root X2
+   i:C=US, O=Internet Security Research Group, CN=ISRG Root X1
+   a:PKEY: EC, (secp384r1); sigalg: sha256WithRSAEncryption
+   v:NotBefore: May 13 00:00:00 2026 GMT; NotAfter: Sep  2 23:59:59 2032 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIIDhDCCAwmgAwIBAgISBrugQzEsvi1x+APpgGrY8McuMAoGCCqGSM49BAMDMDMx
+CzAJBgNVBAYTAlVTMRYwFAYDVQQKEw1MZXQncyBFbmNyeXB0MQwwCgYDVQQDEwNZ
+RTIwHhcNMjYxMTIyMTU0MjQ4WhcNMjcwMjIwMTU0MjQ3WjAaMRgwFgYDVQQDEw9m
+dHAuamFpc3QuYWMuanAwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASH0lYrUkYe
+le1X8DvnMCvptKL6qUrKtLSOxyE32S6HHb4vVZY/cdAXcceD8NAAQNdaFGrwvq6A
+haYPLxI53LQLo4ICFDCCAhAwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsG
+AQUFBwMBMAwGA1UdEwEB/wQCMAAwHQYDVR0OBBYEFCyqhpBGQnI7IL7eHViS71rT
+7cV8MB8GA1UdIwQYMBaAFLlZ8o7PIvCG0zdI/3YUGLqC2FWHMDMGCCsGAQUFBwEB
+BCcwJTAjBggrBgEFBQcwAoYXaHR0cDovL3llMi5pLmxlbmNyLm9yZy8wGgYDVR0R
+BBMwEYIPZnRwLmphaXN0LmFjLmpwMBMGA1UdIAQMMAowCAYGZ4EMAQIBMC4GA1Ud
+HwQnMCUwI6AhoB+GHWh0dHA6Ly95ZTIuYy5sZW5jci5vcmcvNDcuY3JsMIIBAwYK
+KwYBBAHWeQIEAgSB9ASB8QDvAHUAHJ9oLOn68EVpUPgbloqH3dsyENhM5siy44JS
+SsTPWZ8AAAGiBCIsNwAABAMARjBEAiBQafIzmcRwCS9tUg9txW64e7gqA9ZskRf0
+Mg4ZHaC0WgIgKXcIqdXI+er7eaZ82VgBfnVy5KGDRFbw+Lysk3UlBBoAdgBGojln
+xg22RofGbz35mZR2k6amESCEV9VV5+PQodm2RgAAAaIEIjPgAAAEAwBHMEUCIFMW
+SDbkWgiRu03GmyE89Ux4SG56NBDoxCZ9H6TH9bhoAiEApkBkARPNgXYY8DrXeOWO
+bD609d9Ve1zhxNNEWQw/WmIwCgYIKoZIzj0EAwMDaQAwZgIxAPn+SBLf8WuxaXn3
+qm9eVUU7u8qK3i2qIUSEPViYZgpWzg/+NwPeUxvzgeVhrSdncgIxAK06LTo5Eqf/
+RPNAa/86VEu8xn+bAV1eTkDn4JRnndtHVDl+Ggy3xlQQZTzHy19PwA==
+-----END CERTIFICATE-----
+subject=CN=ftp.jaist.ac.jp
+issuer=C=US, O=Let's Encrypt, CN=YE2
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: ecdsa_secp256r1_sha256
+Peer Temp Key: ECDH, prime256v1, 256 bits
+---
+SSL handshake has read 3899 bytes and written 1989 bytes
+Verification: OK
+---
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+Server public key is 256 bit
+This TLS version forbids renegotiation.
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+Early data was not sent
+Verify return code: 0 (ok)
+---
+DONE
+Sent TLS Record
+Header:
+  Version = TLS 1.2 (0x303)
+  Content Type = ApplicationData (23)
+  Length = 18
+  Inner Content Type = ApplicationData (23)
+Sent TLS Record
+Header:
+  Version = TLS 1.2 (0x303)
+  Content Type = ApplicationData (23)
+  Length = 19
+  Inner Content Type = Alert (21)
+    Level=warning(1), description=close notify(0)
+
